@@ -3,9 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
     <title>nvoleonperfumeoriginal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap&v=3.0" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=3.0">
 
     <style>
         :root {
@@ -219,7 +224,8 @@
     <script>
         (function() {
             try {
-                let cachedConfig = JSON.parse(localStorage.getItem('perfumes_config'));
+                // Actualizado a perfumesv3_
+                let cachedConfig = JSON.parse(localStorage.getItem('perfumesv3_config'));
                 if (cachedConfig && cachedConfig.colors) {
                     document.documentElement.style.setProperty('--primary', cachedConfig.colors.primary);
                     document.documentElement.style.setProperty('--secondary', cachedConfig.colors.secondary);
@@ -599,17 +605,16 @@
     <script>
         // =========================================================================
         // 🚀 CONFIGURACIÓN MAESTRA DE LA NUBE (NPOINT) Y CLAVES OFUSCADAS
-        // Para evitar que cualquiera robe los datos leyendo el código fuente,
-        // los invertimos con .split('').reverse().join('')
         // =========================================================================
-        const MASTER_NPOINT_ID = "0310953e2eea19374495".split('').reverse().join(''); 
+        const MASTER_NPOINT_ID = "f330390e990262a06cd2".split('').reverse().join(''); 
         // =========================================================================
 
-        let sysSettings = JSON.parse(localStorage.getItem('perfumes_sys')) || {
+        // --- ACTUALIZADO: Variables de LocalStorage ahora usan perfumesv3_ ---
+        let sysSettings = JSON.parse(localStorage.getItem('perfumesv3_sys')) || {
             npoint: { id: "" }, 
             security: { 
-                logoPass: "1212".split('').reverse().join(''), // Equivalente seguro a "2121"
-                qrPass: "524232".split('').reverse().join(''), // Equivalente seguro a "232425"
+                logoPass: "1212".split('').reverse().join(''),
+                qrPass: "524232".split('').reverse().join(''),
                 expiration: "2026-12-31" 
             }
         };
@@ -617,7 +622,7 @@
         if(sysSettings.firebase) {
             delete sysSettings.firebase;
             if(!sysSettings.npoint) sysSettings.npoint = { id: "" };
-            localStorage.setItem('perfumes_sys', JSON.stringify(sysSettings));
+            localStorage.setItem('perfumesv3_sys', JSON.stringify(sysSettings));
         }
 
         function getCloudId() {
@@ -627,23 +632,23 @@
             return sysSettings.npoint?.id;
         }
 
-        let appConfig = JSON.parse(localStorage.getItem('perfumes_config')) || {
+        let appConfig = JSON.parse(localStorage.getItem('perfumesv3_config')) || {
             "colors": { "primary": "#c5a059", "secondary": "#0000ff", "accent": "#e8d399" },
             "layout": { "heroTextAlign": "center", "logoSize": "100" },
             "images": { "logo": "https://i.ibb.co/Q7bw6Syb/1781911790589.png", "heroBg": "https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=2000&auto=format&fit=crop", "promoImg": "https://i.ibb.co/3y2B3YBC/IMG-20260619-WA0021-1.jpg", "qrCode": "https://i.ibb.co/bM6kRzQx/qr-code-2.png" }
         };
-        let appTexts = JSON.parse(localStorage.getItem('perfumes_texts')) || {
+        let appTexts = JSON.parse(localStorage.getItem('perfumesv3_texts')) || {
             "heroTitle": "Perfumes originales", "heroDesc": "La auténtica esencia y lujo del Medio Oriente en México. Descubre nuestra colección exclusiva.", "sliderTitle": "Nuestras Joyas Árabes", "menuTitle": "Catálogo Oficial", "mapTitle": "Nuestra Ubicación", "mapIframeUrl": "", "promoDigitalBadge": "Descubre nuestra experiencia", "promoDigitalTitle": "¡Tu Catálogo Digital!", "promoDigitalSub": "Elegante • Rápido • Fácil de usar.", "promoDigitalCta": "¡Pide tus perfumes hoy mismo!", "footerAbout": "perfume original árabe en México.", "footerCopy": "© 2026 perfumes original."
         };
-        let branchesData = JSON.parse(localStorage.getItem('perfumes_branches')) || [
+        let branchesData = JSON.parse(localStorage.getItem('perfumesv3_branches')) || [
             { "name": "Boutique Centro", "address": "Av. Rafael Buelna S/N local 16", "phone": "526692240194", "hours": "Lunes a Sábado 10 AM a 8 PM" }
         ];
-        let categoryMap = JSON.parse(localStorage.getItem('perfumes_categories')) || { "armaf": "Armaf" };
-        let menuData = JSON.parse(localStorage.getItem('perfumes_menuData')) || [
+        let categoryMap = JSON.parse(localStorage.getItem('perfumesv3_categories')) || { "armaf": "Armaf" };
+        let menuData = JSON.parse(localStorage.getItem('perfumesv3_menuData')) || [
             { "name": "Armaf Club nuit intense men", "price": 850, "category": "armaf", "desc": "Fragancia frutal y ahumada.", "image": "https://i.ibb.co/SXQQXMvn/IMG-20260619-WA0020-1.jpg" }
         ];
-        let promoData = JSON.parse(localStorage.getItem('perfumes_promoData')) || { "tag": "Lanzamiento Exclusivo", "title": "Club nuit bling", "price": "$1,150 Mxn", "desc": "El rey de los cumplidos." };
-        let sliderData = JSON.parse(localStorage.getItem('perfumes_slider')) || [
+        let promoData = JSON.parse(localStorage.getItem('perfumesv3_promoData')) || { "tag": "Lanzamiento Exclusivo", "title": "Club nuit bling", "price": "$1,150 Mxn", "desc": "El rey de los cumplidos." };
+        let sliderData = JSON.parse(localStorage.getItem('perfumesv3_slider')) || [
             { "url": "https://i.ibb.co/DHrJqg5r/IMG-20260619-WA0026.jpg", "desc": "Lichi lush" }
         ];
 
@@ -691,10 +696,10 @@
             let isExpired = sysSettings.security.expiration && (today > sysSettings.security.expiration);
             
             let msg = isExpired ? "¡SISTEMA CADUCADO!\nIngrese Clave Maestra:" : "Contraseña de acceso:";
-            const superMaster = "6202retsam".split('').reverse().join(''); // Equivale a "master2026"
+            const superMaster = "6202retsam".split('').reverse().join(''); 
             
             showCustomPrompt(msg, function(entered) {
-                if (entered === null) return; // Canceló el prompt
+                if (entered === null) return; 
                 
                 if (isExpired) {
                     if (entered === superMaster) {
@@ -714,7 +719,6 @@
                 }
             });
         }
-        // ----------------------------------------------
 
         function openExportPanel() {
             document.getElementById('exportOverlay').classList.add('show');
@@ -758,14 +762,14 @@
             const dataScript = document.createElement('script');
             dataScript.textContent = `
                 // --- DATOS EXPORTADOS DESDE LA NUBE / PANEL DE CONTROL ---
-                localStorage.setItem('perfumes_sys', JSON.stringify(${JSON.stringify(sysSettings)}));
-                localStorage.setItem('perfumes_config', JSON.stringify(${JSON.stringify(appConfig)}));
-                localStorage.setItem('perfumes_texts', JSON.stringify(${JSON.stringify(appTexts)}));
-                localStorage.setItem('perfumes_branches', JSON.stringify(${JSON.stringify(branchesData)}));
-                localStorage.setItem('perfumes_categories', JSON.stringify(${JSON.stringify(categoryMap)}));
-                localStorage.setItem('perfumes_menuData', JSON.stringify(${JSON.stringify(menuData)}));
-                localStorage.setItem('perfumes_promoData', JSON.stringify(${JSON.stringify(promoData)}));
-                localStorage.setItem('perfumes_slider', JSON.stringify(${JSON.stringify(sliderData)}));
+                localStorage.setItem('perfumesv3_sys', JSON.stringify(${JSON.stringify(sysSettings)}));
+                localStorage.setItem('perfumesv3_config', JSON.stringify(${JSON.stringify(appConfig)}));
+                localStorage.setItem('perfumesv3_texts', JSON.stringify(${JSON.stringify(appTexts)}));
+                localStorage.setItem('perfumesv3_branches', JSON.stringify(${JSON.stringify(branchesData)}));
+                localStorage.setItem('perfumesv3_categories', JSON.stringify(${JSON.stringify(categoryMap)}));
+                localStorage.setItem('perfumesv3_menuData', JSON.stringify(${JSON.stringify(menuData)}));
+                localStorage.setItem('perfumesv3_promoData', JSON.stringify(${JSON.stringify(promoData)}));
+                localStorage.setItem('perfumesv3_slider', JSON.stringify(${JSON.stringify(sliderData)}));
             `;
             clone.querySelector('head').insertBefore(dataScript, clone.querySelector('head').firstChild);
             return "<!DOCTYPE html>\n" + clone.outerHTML;
@@ -809,8 +813,8 @@
             const npId = getCloudId();
             
             if (npId && npId !== '' && npId !== 'INGRESA_TU_ID_AQUI') {
-                // AQUÍ APLICAMOS EL DESTRUCTOR DE CACHÉ PARA OBLIGAR LA LECTURA NUEVA
-                const cacheBusterUrl = `https://api.npoint.io/${npId}?nocache=${new Date().getTime()}`;
+                // --- PARÁMETRO DE VERSIÓN AÑADIDO PARA ROMPER CACHÉ DE API ---
+                const cacheBusterUrl = `https://api.npoint.io/${npId}?v=3.0&nocache=${new Date().getTime()}`;
                 
                 fetch(cacheBusterUrl, {
                     method: 'GET',
@@ -832,15 +836,15 @@
                             if(data.sliderData) sliderData = data.sliderData;
                             if(data.sysSettings) sysSettings = data.sysSettings;
 
-                            // SOBREESCRIBE EL LOCALSTORAGE AL INSTANTE CON LA VERSIÓN DE LA NUBE
-                            localStorage.setItem('perfumes_sys', JSON.stringify(sysSettings));
-                            localStorage.setItem('perfumes_config', JSON.stringify(appConfig));
-                            localStorage.setItem('perfumes_texts', JSON.stringify(appTexts));
-                            localStorage.setItem('perfumes_branches', JSON.stringify(branchesData));
-                            localStorage.setItem('perfumes_categories', JSON.stringify(categoryMap));
-                            localStorage.setItem('perfumes_menuData', JSON.stringify(menuData));
-                            localStorage.setItem('perfumes_promoData', JSON.stringify(promoData));
-                            localStorage.setItem('perfumes_slider', JSON.stringify(sliderData));
+                            // SOBREESCRIBE EL LOCALSTORAGE AL INSTANTE CON LA VERSIÓN v3_
+                            localStorage.setItem('perfumesv3_sys', JSON.stringify(sysSettings));
+                            localStorage.setItem('perfumesv3_config', JSON.stringify(appConfig));
+                            localStorage.setItem('perfumesv3_texts', JSON.stringify(appTexts));
+                            localStorage.setItem('perfumesv3_branches', JSON.stringify(branchesData));
+                            localStorage.setItem('perfumesv3_categories', JSON.stringify(categoryMap));
+                            localStorage.setItem('perfumesv3_menuData', JSON.stringify(menuData));
+                            localStorage.setItem('perfumesv3_promoData', JSON.stringify(promoData));
+                            localStorage.setItem('perfumesv3_slider', JSON.stringify(sliderData));
                         }
                         startRender();
                     })
@@ -915,7 +919,7 @@
             appConfig.colors.accent = document.getElementById('colorAccent').value;
             appConfig.layout.heroTextAlign = document.getElementById('heroTextAlign').value;
             appConfig.layout.logoSize = document.getElementById('adminLogoSize').value || 55;
-            localStorage.setItem('perfumes_config', JSON.stringify(appConfig)); syncCloud();
+            localStorage.setItem('perfumesv3_config', JSON.stringify(appConfig)); syncCloud();
             applyGlobalConfig();
         }
 
@@ -923,7 +927,7 @@
             const url = event.target.value.trim();
             if (url) {
                 appConfig.images[imageKey] = url;
-                localStorage.setItem('perfumes_config', JSON.stringify(appConfig)); syncCloud();
+                localStorage.setItem('perfumesv3_config', JSON.stringify(appConfig)); syncCloud();
                 applyGlobalConfig();
             }
         }
@@ -957,7 +961,7 @@
         function logoutAdmin() {
             localStorage.removeItem('oud_admin_logged_logo');
             localStorage.removeItem('oud_admin_logged_qr');
-            localStorage.removeItem('oud_admin_logged'); // Limpieza del código anterior
+            localStorage.removeItem('oud_admin_logged');
             closeAdminPanel(); alert("Sesiones cerradas correctamente.");
         }
 
@@ -1034,7 +1038,7 @@
             sysSettings.security.logoPass = newLogoPass;
             sysSettings.security.expiration = newExpiration;
             
-            localStorage.setItem('perfumes_sys', JSON.stringify(sysSettings));
+            localStorage.setItem('perfumesv3_sys', JSON.stringify(sysSettings));
             syncCloud();
             
             alert("¡Seguridad actualizada correctamente! La sesión se cerrará para aplicar los cambios.");
@@ -1046,12 +1050,12 @@
             const phone = document.getElementById('adminBranchPhone').value.trim(); const hours = document.getElementById('adminBranchHours').value.trim();
             if (!name || !address || !phone) return alert("Nombre, dirección y teléfono son obligatorios.");
             if (editingBranchIndex !== null) branchesData[editingBranchIndex] = { name, address, phone, hours }; else branchesData.push({ name, address, phone, hours });
-            localStorage.setItem('perfumes_branches', JSON.stringify(branchesData)); syncCloud();
+            localStorage.setItem('perfumesv3_branches', JSON.stringify(branchesData)); syncCloud();
             renderAdminLists(); cancelEditBranchAdmin(); updateBranchInfo(); renderBranchSelector();
         }
 
         function deleteBranchAdmin(index) {
-            if(confirm("¿Eliminar esta sucursal del sistema?")) { branchesData.splice(index, 1); localStorage.setItem('perfumes_branches', JSON.stringify(branchesData)); syncCloud(); renderAdminLists(); updateBranchInfo(); renderBranchSelector(); }
+            if(confirm("¿Eliminar esta sucursal del sistema?")) { branchesData.splice(index, 1); localStorage.setItem('perfumesv3_branches', JSON.stringify(branchesData)); syncCloud(); renderAdminLists(); updateBranchInfo(); renderBranchSelector(); }
         }
 
         function saveItemAdmin() {
@@ -1059,7 +1063,7 @@
             const name = document.getElementById('adminItemName').value.trim(); const desc = document.getElementById('adminItemDesc').value.trim();
             if (!name || isNaN(price) || !desc) return alert("Completa todos los campos obligatorios.");
             if (editingItemIndex !== null) menuData[editingItemIndex] = { name, price, category, desc, image: tempItemImage }; else menuData.push({ name, price, category, desc, image: tempItemImage });
-            localStorage.setItem('perfumes_menuData', JSON.stringify(menuData)); syncCloud();
+            localStorage.setItem('perfumesv3_menuData', JSON.stringify(menuData)); syncCloud();
             renderAdminLists(); cancelEditAdmin(); filterCategory(currentActiveCategory);
         }
 
@@ -1069,29 +1073,29 @@
             if (confirm(`¿Eliminar ${checkboxes.length} productos seleccionados?`)) {
                 const indexes = Array.from(checkboxes).map(cb => parseInt(cb.value)).sort((a, b) => b - a);
                 indexes.forEach(index => { menuData.splice(index, 1); });
-                localStorage.setItem('perfumes_menuData', JSON.stringify(menuData)); syncCloud(); renderAdminLists(); filterCategory(currentActiveCategory);
+                localStorage.setItem('perfumesv3_menuData', JSON.stringify(menuData)); syncCloud(); renderAdminLists(); filterCategory(currentActiveCategory);
             }
         }
 
         function deleteItemAdmin(index) {
-            if (confirm("¿Eliminar producto?")) { menuData.splice(index, 1); localStorage.setItem('perfumes_menuData', JSON.stringify(menuData)); syncCloud(); renderAdminLists(); filterCategory(currentActiveCategory); }
+            if (confirm("¿Eliminar producto?")) { menuData.splice(index, 1); localStorage.setItem('perfumesv3_menuData', JSON.stringify(menuData)); syncCloud(); renderAdminLists(); filterCategory(currentActiveCategory); }
         }
 
         function saveCategoryAdmin() {
             const key = document.getElementById('adminCatId').value.trim().toLowerCase().replace(/\s+/g, ''); const name = document.getElementById('adminCatName').value.trim();
             if(!key || !name) return alert("Completa ID y Nombre");
-            categoryMap[key] = name; localStorage.setItem('perfumes_categories', JSON.stringify(categoryMap)); syncCloud();
+            categoryMap[key] = name; localStorage.setItem('perfumesv3_categories', JSON.stringify(categoryMap)); syncCloud();
             renderAdminLists(); renderCategoryTabs(); document.getElementById('adminCatId').value = ''; document.getElementById('adminCatName').value = '';
         }
 
         function deleteCategoryAdmin(key) {
             if(Object.keys(categoryMap).length <= 1) return alert("No puedes borrar la última categoría.");
-            if (confirm("¿Borrar esta categoría?")) { delete categoryMap[key]; localStorage.setItem('perfumes_categories', JSON.stringify(categoryMap)); syncCloud(); renderAdminLists(); renderCategoryTabs(); }
+            if (confirm("¿Borrar esta categoría?")) { delete categoryMap[key]; localStorage.setItem('perfumesv3_categories', JSON.stringify(categoryMap)); syncCloud(); renderAdminLists(); renderCategoryTabs(); }
         }
 
         function savePromoAdmin() {
             promoData = { tag: document.getElementById('adminPromoTag').value.trim(), title: document.getElementById('adminPromoTitle').value.trim(), price: document.getElementById('adminPromoPrice').value.trim(), desc: document.getElementById('adminPromoDesc').value.trim() };
-            localStorage.setItem('perfumes_promoData', JSON.stringify(promoData)); syncCloud(); renderPromoUI();
+            localStorage.setItem('perfumesv3_promoData', JSON.stringify(promoData)); syncCloud(); renderPromoUI();
         }
 
         function saveImagesAdmin() {
@@ -1101,12 +1105,12 @@
                     sliderData.push({ url: document.getElementById(`adminSlider${i+1}`).value.trim(), desc: document.getElementById(`adminSliderDesc${i+1}`).value.trim() });
                 }
             }
-            localStorage.setItem('perfumes_slider', JSON.stringify(sliderData)); syncCloud(); renderSlider(); setupSliderDots();
+            localStorage.setItem('perfumesv3_slider', JSON.stringify(sliderData)); syncCloud(); renderSlider(); setupSliderDots();
         }
 
         function saveTextsAdmin() {
             appTexts = { heroTitle: document.getElementById('adminHeroTitle').value.trim(), heroDesc: document.getElementById('adminHeroDesc').value.trim(), sliderTitle: document.getElementById('adminSliderTitle').value.trim(), menuTitle: document.getElementById('adminMenuTitle').value.trim(), mapTitle: document.getElementById('adminMapTitle').value.trim(), mapIframeUrl: document.getElementById('adminMapUrl').value.trim(), promoDigitalBadge: document.getElementById('adminPromoDigitalBadge').value.trim(), promoDigitalTitle: document.getElementById('adminPromoDigitalTitle').value.trim(), promoDigitalSub: document.getElementById('adminPromoDigitalSub').value.trim(), promoDigitalCta: document.getElementById('adminPromoDigitalCta').value.trim(), footerAbout: document.getElementById('adminFooterAbout').value.trim(), footerCopy: document.getElementById('adminFooterCopy').value.trim() };
-            localStorage.setItem('perfumes_texts', JSON.stringify(appTexts)); syncCloud(); applyGlobalConfig();
+            localStorage.setItem('perfumesv3_texts', JSON.stringify(appTexts)); syncCloud(); applyGlobalConfig();
         }
 
         function renderBranchSelector() {
