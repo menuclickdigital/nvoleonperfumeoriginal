@@ -235,7 +235,7 @@
     <header>
         <div class="nav-container">
             <div class="logo-box">
-                <img id="mainLogo" src="" alt="Oud & Esencias" onclick="clickLogoCounter()">
+                <img id="mainLogo" src="" alt="perfumes originales" onclick="clickLogoCounter()">
                 <select class="branch-selector" id="branchSelect" onchange="updateBranchInfo()"></select>
             </div>
             <nav style="width: 100%; max-width: max-content;">
@@ -339,11 +339,11 @@
         <button class="chat-btn" onclick="toggleChatWindow()"><i class="fa-solid fa-robot"></i></button>
         <div class="chat-window" id="chatbotWindow">
             <div class="chat-header">
-                <span><i class="fa-solid fa-bolt"></i> Oud Asistente Virtual</span>
+                <span><i class="fa-solid fa-bolt"></i> perfume Asistente Virtual</span>
                 <button class="chat-close" onclick="toggleChatWindow()">×</button>
             </div>
             <div class="chat-messages" id="chatMsgBox">
-                <div class="chat-msg bot">¡Hola! Soy la IA de Oud & Esencias. Conozco todo el catálogo, precios y sucursales. ¿Puedo ayudarte a encontrar tu aroma ideal o agregar algún perfume a tu orden? 🛒</div>
+                <div class="chat-msg bot">¡Hola! Soy la IA de perfumes originales. Conozco todo el catálogo, precios y sucursales. ¿Puedo ayudarte a encontrar tu aroma ideal o agregar algún perfume a tu orden? 🛒</div>
             </div>
             <div class="chat-input-area">
                 <input type="text" id="chatInputBox" class="chat-input" placeholder="Ej. Quiero comprar el Untold..." onkeypress="handleBotKeyPress(event)">
@@ -633,7 +633,7 @@
             "images": { "logo": "https://i.ibb.co/Q7bw6Syb/1781911790589.png", "heroBg": "https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=2000&auto=format&fit=crop", "promoImg": "https://i.ibb.co/3y2B3YBC/IMG-20260619-WA0021-1.jpg", "qrCode": "https://i.ibb.co/bM6kRzQx/qr-code-2.png" }
         };
         let appTexts = JSON.parse(localStorage.getItem('perfumes_texts')) || {
-            "heroTitle": "Perfumes originales", "heroDesc": "La auténtica esencia y lujo del Medio Oriente en México. Descubre nuestra colección exclusiva.", "sliderTitle": "Nuestras Joyas Árabes", "menuTitle": "Catálogo Oficial", "mapTitle": "Nuestra Ubicación", "mapIframeUrl": "", "promoDigitalBadge": "Descubre nuestra experiencia", "promoDigitalTitle": "¡Tu Catálogo Digital!", "promoDigitalSub": "Elegante • Rápido • Fácil de usar.", "promoDigitalCta": "¡Pide tus perfumes hoy mismo!", "footerAbout": "Oud & Esencias, la casa del perfume árabe en México.", "footerCopy": "© 2026 Oud & Esencias."
+            "heroTitle": "Perfumes originales", "heroDesc": "La auténtica esencia y lujo del Medio Oriente en México. Descubre nuestra colección exclusiva.", "sliderTitle": "Nuestras Joyas Árabes", "menuTitle": "Catálogo Oficial", "mapTitle": "Nuestra Ubicación", "mapIframeUrl": "", "promoDigitalBadge": "Descubre nuestra experiencia", "promoDigitalTitle": "¡Tu Catálogo Digital!", "promoDigitalSub": "Elegante • Rápido • Fácil de usar.", "promoDigitalCta": "¡Pide tus perfumes hoy mismo!", "footerAbout": "perfume original árabe en México.", "footerCopy": "© 2026 perfumes original."
         };
         let branchesData = JSON.parse(localStorage.getItem('perfumes_branches')) || [
             { "name": "Boutique Centro", "address": "Av. Rafael Buelna S/N local 16", "phone": "526692240194", "hours": "Lunes a Sábado 10 AM a 8 PM" }
@@ -1175,11 +1175,11 @@
             const clientName = document.getElementById('clientName').value.trim(); const clientPhone = document.getElementById('clientPhone').value.trim(); const clientAddress = document.getElementById('clientAddress') ? document.getElementById('clientAddress').value.trim() : '';
             if(!clientName || !clientPhone) return alert("Por favor, ingresa tu nombre y teléfono.");
             if(deliveryMethod === 'domicilio' && !clientAddress) return alert("Por favor, ingresa tu dirección completa para el envío.");
-            let t = `*NUEVO PEDIDO - OUD & ESENCIAS* 🛍️\n\n*Datos del Cliente:*\n👤 Nombre: ${clientName}\n📱 Teléfono: ${clientPhone}\n`;
+            let t = `*NUEVO PEDIDO -perfumes originales* 🛍️\n\n*Datos del Cliente:*\n👤 Nombre: ${clientName}\n📱 Teléfono: ${clientPhone}\n`;
             if(deliveryMethod === 'domicilio') { t += `📦 Método: *Envío a Domicilio*\n📍 Dirección: ${clientAddress}\n\n`; } else { t += `🏪 Método: *Recoger en Sucursal*\n\n`; }
             t += `*Detalle de Compra:*\n`; let total = 0; cart.forEach(i => { t += `▪️ ${i.quantity}x ${i.name} ($${i.price * i.quantity})\n`; total += (i.price * i.quantity); });
             t += `\n*Total a Pagar:* $${total} MXN\n\n¡Quedo a la espera de la confirmación de mi pedido!`;
-            let destPhone = "526692240194"; if(branchesData.length > 0) { const select = document.getElementById('branchSelect'); const selectedIndex = select.value || 0; destPhone = branchesData[selectedIndex].phone; }
+            let destPhone = "+52811080 9965"; if(branchesData.length > 0) { const select = document.getElementById('branchSelect'); const selectedIndex = select.value || 0; destPhone = branchesData[selectedIndex].phone; }
             window.open(`https://wa.me/${destPhone}?text=${encodeURIComponent(t)}`);
         }
         function toggleChatWindow() { document.getElementById('chatbotWindow').classList.toggle('open'); }
@@ -1194,7 +1194,7 @@
             if (foundProduct && isAddIntent) { addToCart(foundProduct.name, foundProduct.price); response = `¡Excelente elección! He agregado 1x **${foundProduct.name}** a tu carrito. 🛍️ ¿Te ayudo con algo más o prefieres ir a pagar pulsando en el carrito de compras arriba?`; } 
             else if (foundProduct && isPriceIntent) { response = `El perfume **${foundProduct.name}** tiene un precio de **$${foundProduct.price} MXN**. ¡Huele increíble! ¿Deseas que lo agregue a tu carrito? (Dime "agregar ${foundProduct.name}")`; }
             else if (foundProduct) { response = `Ese es un gran perfume. **${foundProduct.name}** cuesta $${foundProduct.price}. ${foundProduct.desc}. ¿Quieres agregarlo a tu pedido?`; }
-            else if (msg.includes('hola') || msg.includes('buenas') || msg.includes('buenos dias')) { response = "¡Hola! 👋 Bienvenido a Oud & Esencias. Soy tu asistente virtual. ¿Buscas alguna recomendación, ver nuestro catálogo completo o armar un pedido?"; }
+            else if (msg.includes('hola') || msg.includes('buenas') || msg.includes('buenos dias')) { response = "¡Hola! 👋 Bienvenido a prrfumes originales. Soy tu asistente virtual. ¿Buscas alguna recomendación, ver nuestro catálogo completo o armar un pedido?"; }
             else if (msg.includes('catalogo') || msg.includes('perfumes') || msg.includes('opciones') || msg.includes('tienen')) { let names = menuData.map(p => p.name).join(', '); response = `Contamos con joyas árabes como: ${names}. ¿Buscas algún aroma cítrico, dulce o amaderado en especial?`; }
             else if (msg.includes('ubicacion') || msg.includes('donde') || msg.includes('sucursal')) { response = `📍 Nuestra sucursal principal está en: ${mainBranchAddr}. ¡Date una vuelta o te lo enviamos!`; }
             else if (msg.includes('horario') || msg.includes('abren') || msg.includes('cierran')) { response = `🕒 Nuestros horarios son: ${mainBranchHours}. ¡Te esperamos con gusto!`; }
